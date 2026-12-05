@@ -33,6 +33,13 @@ train_acc=97.7%  top-1 agreement vs exact: T0=68.8%  T1=100.0%  T2=100.0%
 That is the acceptance a speculative decoder would see for K=1. It is **not** an
 end-to-end speedup proof: the verify pass still costs a full exact forward.
 
+Re-ran here (WSL Ubuntu, 2 cores, gcc 13.3) with
+`gcc -O3 -march=native -ffp-contract=off -fopenmp -I <XENO-2765>/usecases/part3 xeno_system.c -lm`:
+`train_acc=97.7% ... T0=68.8% T1=100.0% T2=100.0%` (identical to the line above),
+and system B `[RoPE-KV+Prune T=32768]`: `KV ratio=73.39%`, `memcmp=OK`,
+`Pruned=508/512 pages`, `FalsePruned=0`. `xeno_system.c` needs
+`xeno_common.h` from the XENO-2765 tree, so it is not self-contained.
+
 ## Honest scope
 
 - On CPU with random weights, speculative decoding is **slower** (0.48-0.49x).
